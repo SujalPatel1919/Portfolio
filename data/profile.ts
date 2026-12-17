@@ -143,6 +143,8 @@ export interface Certification {
   title: string;
   subtitle: string;
   issuer: string;
+  /** Short issuer for the one-page resume (website cards use the full issuer). */
+  shortIssuer?: string;
   date: string;
   location?: string;
   team?: string;
@@ -158,6 +160,7 @@ export const certifications: Certification[] = [
     title: "Preliminary Smart India Hackathon 2026",
     subtitle: "Certificate of Appreciation",
     issuer: "Smart India Hackathon 2026 · MoE's Innovation Cell (Govt. of India) · AICTE · KIIF",
+    shortIssuer: "MoE's Innovation Cell · AICTE · KIIF",
     date: "10–11 September 2026",
     location: "Karnavati University, Gandhinagar",
     team: "Team Codeblooded",

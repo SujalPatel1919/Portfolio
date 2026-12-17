@@ -97,6 +97,6 @@ html.dark .gradient-text { color: #e3c26a; }
 @media print {
   body { background: #fff !important; }
   .no-print { display: none !important; }
-  .resume-sheet { box-shadow: none !important; margin: 0 !important; width: 100% !important; padding: 0 !important; }
-  @page { margin: 14mm; }
+  .resume-sheet { box-shadow: none !important; margin: 0 !important; width: 100% !important; padding: 0 !important; zoom: 0.78; }
+  @page { margin: 12mm; size: A4; }
 }
