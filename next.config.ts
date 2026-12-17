@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   // Baseline security headers on every response.
   async headers() {
+    const isDev = process.env.NODE_ENV === "development";
     return [
       {
         source: "/(.*)",
@@ -16,15 +17,17 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           {
             key: "Content-Security-Policy",
-            // 'unsafe-inline' is required by Next.js' inline hydration scripts/styles;
-            // everything else is locked to this origin (+ GitHub avatar images).
+            // 'unsafe-inline' is required by Next.js' inline hydration scripts/styles.
+            // In DEVELOPMENT only, Next.js React-Refresh/HMR additionally needs
+            // 'unsafe-eval' and a websocket (ws:/wss:) — without them hydration
+            // dies and animated sections stay invisible. Production stays strict.
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
+              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https://avatars.githubusercontent.com",
               "font-src 'self' data:",
-              "connect-src 'self'",
+              `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
               "worker-src 'self' blob:",
               "frame-ancestors 'none'",
               "base-uri 'self'",

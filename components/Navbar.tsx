@@ -31,10 +31,10 @@ export default function Navbar() {
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
         <Link href="#top" className="font-display text-lg font-bold tracking-tight" onClick={() => setOpen(false)}>
           <span className="gradient-text">SP</span>
-          <span className="ml-2 hidden sm:inline">{profile.name}</span>
+          <span className="ml-2 hidden whitespace-nowrap sm:inline">{profile.name}</span>
         </Link>
 
-        <div className="hidden items-center gap-6 text-sm font-medium md:flex">
+        <div className="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7">
           {links.map(([label, href]) => (
             <a key={href} href={href} className="opacity-80 transition hover:text-gold-deep dark:hover:text-gold-light hover:opacity-100">{label}</a>
           ))}
@@ -47,14 +47,14 @@ export default function Navbar() {
           <Link href="/resume" className="no-print hidden items-center gap-1.5 btn-primary px-4 py-2 sm:inline-flex">
             <Download size={15} /> Resume
           </Link>
-          <button type="button" className="glass rounded-full p-2.5 md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className="glass rounded-full p-2.5 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="glass mx-4 mb-4 rounded-2xl p-4 md:hidden">
+        <div className="glass mx-4 mb-4 rounded-2xl p-4 lg:hidden">
           <div className="flex flex-col gap-1 text-[15px] font-medium">
             {links.map(([label, href]) => (
               <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/10">{label}</a>
