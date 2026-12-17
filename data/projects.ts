@@ -68,8 +68,7 @@ export const projects: Project[] = [
       "Server-side contact form with validation and honeypot anti-spam",
       "Live GitHub statistics fetched from the GitHub API",
     ],
-    // TODO: replace with this repo's URL once pushed (https://github.com/SujalPatel1919/sujal-patel-portfolio).
-    githubUrl: "https://github.com/SujalPatel1919",
+    githubUrl: "https://github.com/SujalPatel1919/Portfolio",
     // TODO: replace "/" with the deployed Vercel URL after deploying.
     demoUrl: "/",
     progress: 100,
