@@ -8,7 +8,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: ["500", "700"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sujal-patel.vercel.app"), // TODO: change after deploying to Vercel
+  metadataBase: new URL("https://portfolio-gamma-rosy-67.vercel.app"),
   title: `${profile.name} — AI/ML · Data · Full-Stack · Mobile | B.Tech CSE '28`,
   description:
     "Portfolio of Sujal Patel, B.Tech Computer Science '28 (Karnavati University), building in AI/ML, Data Analytics, Full-Stack and Mobile Apps. Open to internships.",

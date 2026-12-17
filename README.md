@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="https://portfolio-gamma-rosy-67.vercel.app"><img src="https://img.shields.io/badge/🌐_Live_Site-portfolio--gamma--rosy--67.vercel.app-C9A227?style=for-the-badge&logo=vercel&logoColor=171208" alt="Live portfolio website" /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/SujalPatel1919"><img src="https://img.shields.io/badge/GitHub-SujalPatel1919-171208?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="https://www.linkedin.com/in/sujal-patel-aa4056377/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:sujalpatel1498@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-C9A227?style=for-the-badge&logo=gmail&logoColor=171208" alt="Email" /></a>

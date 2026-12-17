@@ -69,8 +69,7 @@ export const projects: Project[] = [
       "Live GitHub statistics fetched from the GitHub API",
     ],
     githubUrl: "https://github.com/SujalPatel1919/Portfolio",
-    // TODO: replace "/" with the deployed Vercel URL after deploying.
-    demoUrl: "/",
+    demoUrl: "https://portfolio-gamma-rosy-67.vercel.app",
     progress: 100,
   },
 
