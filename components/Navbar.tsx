@@ -11,6 +11,7 @@ const links = [
   ["Skills", "#skills"],
   ["Projects", "#projects"],
   ["Journey", "#journey"],
+  ["Achievements", "#achievements"],
   ["Contact", "#contact"],
 ] as const;
 

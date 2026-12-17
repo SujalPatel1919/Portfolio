@@ -129,12 +129,52 @@ export const timeline = [
     tag: "Learning",
   },
   {
-    period: "University events",
-    title: "Hackathons",
-    subtitle: "Team prototypes",
-    // TODO: add hackathon names, year, what your team built, and repo/demo links when you recover them.
+    period: "10–11 Sept 2026",
+    title: "Smart India Hackathon 2026 — Preliminary Round",
+    subtitle: "Team Codeblooded · Top 100 Teams, Karnavati University",
     description:
-      "Built team prototypes at university hackathons. Details and links will be added here as they're recovered.",
-    tag: "Experience",
+      "Competed in the preliminary round of Smart India Hackathon 2026 at Karnavati University, Gandhinagar, with Team Codeblooded — nominated among the Top 100 teams representing the university (Certificate of Appreciation, ID KU-SIH36H-ACH-2026-0256).",
+    tag: "Achievement",
   },
 ] as const;
+
+export interface Certification {
+  id: string;
+  title: string;
+  subtitle: string;
+  issuer: string;
+  date: string;
+  location?: string;
+  team?: string;
+  credentialId?: string;
+  highlight: string;
+  certificateUrl?: string;
+  featured?: boolean;
+}
+
+export const certifications: Certification[] = [
+  {
+    id: "sih-2026",
+    title: "Preliminary Smart India Hackathon 2026",
+    subtitle: "Certificate of Appreciation",
+    issuer: "Smart India Hackathon 2026 · MoE's Innovation Cell (Govt. of India) · AICTE · KIIF",
+    date: "10–11 September 2026",
+    location: "Karnavati University, Gandhinagar",
+    team: "Team Codeblooded",
+    credentialId: "KU-SIH36H-ACH-2026-0256",
+    highlight:
+      "Nominated among the Top 100 teams representing Karnavati University in the Smart India Hackathon 2026 preliminary round.",
+    certificateUrl: "/certificates/smart-india-hackathon-2026.pdf",
+    featured: true,
+  },
+  {
+    id: "deloitte-simulation",
+    title: "Data Analytics Job Simulation",
+    subtitle: "Certificate of Completion",
+    issuer: "Deloitte · Forage",
+    date: "Completed",
+    highlight:
+      "Completed Deloitte's data analytics job simulation — practical, work-style tasks analysing business data and communicating findings. Certificate held.",
+    // TODO: add certificateUrl with the Deloitte PDF once uploaded to public/certificates/.
+  },
+];

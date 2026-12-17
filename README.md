@@ -44,12 +44,54 @@ The form needs an email provider — without one it honestly tells visitors to e
 - **Resend** — set `RESEND_API_KEY` (+ optional `CONTACT_FROM_EMAIL`)
 - **Formspree** — set `FORMSPREE_ENDPOINT`
 
-## Deploy to Vercel (free, ~2 minutes)
+## Permanent deployment on Vercel (free, ~5 minutes, one-time)
 
-1. Push this folder to GitHub as a new repo, e.g. `sujal-patel-portfolio`
-2. [vercel.com](https://vercel.com) → Add New Project → import the repo
-3. Framework preset: **Next.js** (auto-detected) → Deploy
-4. Add this site's URL to the `metadataBase` in `app/layout.tsx` and to your LinkedIn/GitHub profile
+Your site is permanent as long as the GitHub repo + Vercel project exist.
+Every push to `main` auto-deploys to production; other branches/PRs get
+preview URLs. `vercel.json` + `.nvmrc` pin the framework, build commands,
+region (Mumbai `bom1` — closest to Gujarat), and Node 22 so deploys stay
+reproducible.
+
+### Step 1 — Push this repo to your GitHub
+1. Turn on **2FA** for your GitHub account (Settings → Password and authentication) — this protects the repo.
+2. On github.com create a **new public repo** named `sujal-patel-portfolio` (do *not* tick "initialize with README" — this folder already has history).
+3. In this folder, run:
+   ```bash
+   git remote add origin https://github.com/SujalPatel1919/sujal-patel-portfolio.git
+   git push -u origin main
+   ```
+
+### Step 2 — Import into Vercel
+1. Sign up / log in at [vercel.com](https://vercel.com) **with your GitHub account** (so future pushes auto-deploy).
+2. **Add New… → Project → Import** your `sujal-patel-portfolio` repo.
+3. Framework preset should auto-detect **Next.js** (also pinned in `vercel.json`). Leave root directory as `./`. Click **Deploy** and wait ~1–2 minutes.
+4. Vercel gives you a permanent URL like `sujal-patel-portfolio.vercel.app`.
+
+### Step 3 — Point the site metadata at the live URL
+In `app/layout.tsx`, `app/robots.ts`, and `app/sitemap.ts`, replace the
+placeholder `https://sujal-patel.vercel.app` with your real Vercel URL (or a
+custom domain), commit, and push — Vercel redeploys automatically. This fixes
+Open Graph/canonical/sitemap URLs for LinkedIn sharing.
+
+### Step 4 — (Optional but recommended) Email for the contact form
+Vercel project → **Settings → Environment Variables** → add *either* a
+Resend key (`RESEND_API_KEY`, plus `CONTACT_FROM_EMAIL`) *or* a Formspree
+endpoint (`FORMSPREE_ENDPOINT`) — see `.env.example`. Apply to Production,
+then **Deployments → ⋯ → Redeploy**. Never prefix these with `NEXT_PUBLIC_`
+(that would expose them in the browser).
+
+### Step 5 — Optional extras
+- **Custom domain:** Vercel project → Settings → Domains → add yours and follow the DNS steps at your registrar.
+- **Rollback:** Deployments tab → ⋯ on any older production deploy → *Promote to Production*.
+- **Add the live URL** to your LinkedIn Featured section and GitHub profile README.
+
+### Security baseline (already built in)
+CSP + `nosniff`/`DENY`/HSTS/referrer/permissions headers (`next.config.ts`),
+https-only validated links, plain-text rendering (no HTML injection),
+hardened contact API (type checks, body-size cap, header-injection stripping,
+rate limiting, honeypot, provider timeouts), WebGL failure guards, error
+boundary + custom 404, and **0 known vulnerabilities** in `npm audit`
+(PostCSS pinned via `overrides` in `package.json`).
 
 ## Roadmap (next projects to feature)
 

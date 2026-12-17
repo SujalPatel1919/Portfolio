@@ -14,6 +14,16 @@ export default function Scene3D() {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
+
+    // Never crash the page on devices/browsers without WebGL — the CSS
+    // gradient atmosphere behind the canvas already looks fine on its own.
+    try {
+      const probe = document.createElement("canvas");
+      if (!probe.getContext("webgl2") && !probe.getContext("webgl")) return;
+    } catch {
+      return;
+    }
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
@@ -106,7 +116,7 @@ export default function Scene3D() {
         }
       });
       renderer.dispose();
-      mount.removeChild(renderer.domElement);
+      if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
     };
   }, []);
 

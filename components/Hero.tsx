@@ -60,7 +60,7 @@ export default function Hero() {
           </h1>
 
           <div className="mt-6 flex h-9 items-center text-2xl font-semibold sm:text-3xl" aria-live="polite">
-            <span className="opacity-60 mr-2">I'm a</span>
+            <span className="opacity-60 mr-2">I’m a</span>
             <AnimatePresence mode="wait">
               <motion.span
                 key={roleIndex}
@@ -107,7 +107,7 @@ export default function Hero() {
                   <p className="font-display font-bold leading-tight">{profile.name}</p>
                   <p className="text-xs opacity-80">@{profile.socials.githubUsername}</p>
                 </div>
-                <span className="glass rounded-full px-2.5 py-1 text-[11px] font-semibold">B.Tech '28</span>
+                <span className="glass rounded-full px-2.5 py-1 text-[11px] font-semibold">B.Tech ’28</span>
               </div>
             </div>
             <p className="px-2 pt-3 pb-1 text-center text-[13px] italic opacity-70">“{profile.tagline}”</p>

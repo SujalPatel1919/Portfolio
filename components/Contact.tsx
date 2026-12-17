@@ -116,7 +116,7 @@ export default function Contact() {
 
               {status === "sent" && (
                 <p role="status" className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-500/15 px-4 py-3 text-sm font-semibold text-emerald-600 dark:text-emerald-300">
-                  <Check size={17} /> Message sent — thank you! I'll reply soon.
+                  <Check size={17} /> Message sent — thank you! I’ll reply soon.
                 </p>
               )}
               {status === "error" && (

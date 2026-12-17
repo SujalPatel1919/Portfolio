@@ -18,6 +18,7 @@ async function getGitHubUser(): Promise<GitHubUser | null> {
     const res = await fetch(`https://api.github.com/users/${profile.socials.githubUsername}`, {
       headers: { "User-Agent": "sujal-patel-portfolio", Accept: "application/vnd.github+json" },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     return (await res.json()) as GitHubUser;
@@ -62,7 +63,7 @@ export default async function GitHubStats() {
             <Github size={17} /> @{profile.socials.githubUsername}
             <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
-          {!user && <p className="mt-3 text-sm opacity-60">Live stats couldn't be loaded right now — visit the profile above to see them.</p>}
+          {!user && <p className="mt-3 text-sm opacity-60">Live stats couldn’t be loaded right now — visit the profile above to see them.</p>}
         </Reveal>
       </div>
     </section>

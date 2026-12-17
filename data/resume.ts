@@ -1,4 +1,4 @@
-import { profile, skillTiers, timeline, getEmail } from "./profile";
+import { profile, skillTiers, timeline, certifications, getEmail } from "./profile";
 import { visibleProjects, categoryLabels } from "./projects";
 
 /**
@@ -23,7 +23,7 @@ export const resume = {
       location: profile.location,
       bullets: [
         "Relevant foundations: Python, Java, C++, Object-Oriented Programming, problem solving.",
-        "Built team prototypes at university hackathons.",
+        "Smart India Hackathon 2026 (Preliminary) — Team Codeblooded, nominated among Top 100 teams representing Karnavati University.",
       ],
     },
   ],
@@ -42,13 +42,16 @@ export const resume = {
         : [`${p.description}`],
     link: p.githubUrl,
   })),
-  certifications: timeline
-    .filter((t) => t.tag === "Certification")
-    .map((t) => ({
-      title: t.title,
-      issuer: t.subtitle,
-      bullets: [t.description],
-    })),
+  certifications: certifications.map((c) => ({
+    title: c.title,
+    issuer: `${c.subtitle} — ${c.issuer}`,
+    bullets: [
+      c.highlight,
+      ...(c.credentialId
+        ? [`Credential ID: ${c.credentialId}${c.team ? ` · ${c.team}` : ""}`]
+        : []),
+    ],
+  })),
   experience: timeline
     .filter((t) => t.tag === "Experience")
     .map((t) => ({
