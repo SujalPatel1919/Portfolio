@@ -14,9 +14,16 @@ const config: Config = {
         body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
       colors: {
-        ink: "#07070d",
-        violet2: "#8b5cf6",
-        cyan2: "#22d3ee",
+        // Matched to Sujal's GitHub profile theme (profile/config.json): cream + gold
+        gold: {
+          DEFAULT: "#C9A227",
+          light: "#E3C26A",
+          deep: "#8C6A1F",
+          pale: "#F2D57E",
+        },
+        cream: "#FFFBF2",
+        bark: "#171208",
+        cocoa: "#2E2410",
       },
       animation: {
         marquee: "marquee 28s linear infinite",

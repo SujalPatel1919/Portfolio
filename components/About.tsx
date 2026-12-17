@@ -19,14 +19,14 @@ export default function About() {
           <Reveal>
             <div className="space-y-4 text-[16px] leading-relaxed opacity-85">
               {profile.about.map((p, i) => <p key={i}>{p}</p>)}
-              <p className="border-l-4 border-violet-500 pl-4 font-display text-lg italic opacity-90">“{profile.tagline}”</p>
+              <p className="border-l-4 border-gold pl-4 font-display text-lg italic opacity-90">“{profile.tagline}”</p>
             </div>
           </Reveal>
           <div className="grid gap-3.5 sm:grid-cols-2">
             {facts.map((f, i) => (
               <Reveal key={f.label} delay={i * 0.07}>
                 <div className="glass spotlight h-full rounded-2xl p-5">
-                  <f.icon className="text-violet-400" size={22} />
+                  <f.icon className="text-gold-deep dark:text-gold-light" size={22} />
                   <p className="mt-3 text-xs font-bold tracking-widest uppercase opacity-60">{f.label}</p>
                   <p className="mt-1 text-[15px] font-semibold leading-snug">{f.value}</p>
                 </div>

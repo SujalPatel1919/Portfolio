@@ -2,13 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme matched to Sujal's GitHub profile (SujalPatel1919/profile/config.json):
+ * light = cream #FFFBF2 / gold #C9A227 · dark = bark #171208 / gold #E3C26A
+ */
 :root {
-  --bg: #f6f5fc;
-  --fg: #14121f;
+  --bg: #fffbf2;
+  --fg: #2e2410;
 }
 html.dark {
-  --bg: #07070d;
-  --fg: #f4f4f8;
+  --bg: #171208;
+  --fg: #fbf3dc;
 }
 html { scroll-behavior: smooth; }
 body {
@@ -17,47 +21,51 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   overflow-x: hidden;
 }
-::selection { background: #8b5cf6; color: #fff; }
+::selection { background: #c9a227; color: #171208; }
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #0b0b14; }
-::-webkit-scrollbar-thumb { background: linear-gradient(#8b5cf6,#22d3ee); border-radius: 8px; }
+::-webkit-scrollbar-track { background: #f1e7ce; }
+::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 8px; }
+html.dark ::-webkit-scrollbar-track { background: #171208; }
+html.dark ::-webkit-scrollbar-thumb { background: #8c6a1f; }
 
-/* Layered 3D extruded type for the hero name */
+/* Restrained extruded gold type for the hero name (matches GitHub cards) */
 .text-3d {
   text-shadow:
-    1px 1px 0 #7c3aed, 2px 2px 0 #7c3aed, 3px 3px 0 #6d28d9,
-    4px 4px 0 #6d28d9, 5px 5px 0 #5b21b6, 6px 6px 0 #5b21b6,
-    8px 8px 18px rgba(139,92,246,.45), 14px 14px 36px rgba(34,211,238,.28);
+    1px 1px 0 #c9a227, 2px 2px 0 #c9a227, 3px 3px 0 #b08e22,
+    4px 4px 0 #8c6a1f, 5px 5px 0 #8c6a1f,
+    7px 7px 16px rgba(140,106,31,.35);
 }
-html:not(.dark) .text-3d {
+html.dark .text-3d {
   text-shadow:
-    1px 1px 0 #c4b5fd, 2px 2px 0 #c4b5fd, 3px 3px 0 #a78bfa,
-    4px 4px 0 #a78bfa, 6px 6px 14px rgba(139,92,246,.35);
+    1px 1px 0 #8c6a1f, 2px 2px 0 #8c6a1f, 3px 3px 0 #6f5518,
+    4px 4px 0 #6f5518, 5px 5px 0 #5c4718,
+    8px 8px 20px rgba(227,194,106,.25);
 }
 
+/* Warm glass — surfaces tinted from the GitHub card colours */
 .glass {
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,251,242,.66);
+  border: 1px solid #e8d9b0;
   backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(46,36,16,.06);
 }
-html:not(.dark) .glass {
-  background: rgba(255,255,255,.72);
-  border-color: rgba(15,23,42,.10);
-  box-shadow: 0 10px 40px rgba(15,23,42,.08);
+html.dark .glass {
+  background: rgba(23,18,8,.62);
+  border: 1px solid rgba(227,194,106,.22);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
 }
 
 .spotlight { position: relative; overflow: hidden; }
 .spotlight::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(139,92,246,.22), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(201,162,39,.16), transparent 45%);
   opacity: 0; transition: opacity .3s; pointer-events: none;
 }
 .spotlight:hover::before { opacity: 1; }
 
-.gradient-text {
-  background: linear-gradient(92deg,#a78bfa,#22d3ee 55%,#e879f9);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* Solid gold accent text (deep for light bg, light-gold for dark bg) */
+.gradient-text { color: #8c6a1f; }
+html.dark .gradient-text { color: #e3c26a; }
 
 .tilt-wrap { perspective: 1100px; }
 .tilt {
@@ -66,7 +74,20 @@ html:not(.dark) .glass {
   will-change: transform;
 }
 
-:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 6px; }
+@layer components {
+  /* Professional solid primary: dark cocoa on light, gold on dark */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cocoa px-5 py-2.5 text-sm font-semibold text-cream transition hover:opacity-90 dark:bg-gold-light dark:text-bark;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cocoa/25 bg-transparent px-5 py-2.5 text-sm font-semibold transition hover:border-cocoa/60 dark:border-gold-light/40 dark:text-cream dark:hover:border-gold-light;
+  }
+  .eyebrow-accent {
+    @apply text-[13px] font-bold tracking-[0.22em] uppercase text-gold-deep dark:text-gold-light;
+  }
+}
+
+:focus-visible { outline: 2px solid #c9a227; outline-offset: 3px; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

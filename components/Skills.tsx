@@ -18,12 +18,12 @@ export default function Skills() {
           {skillTiers.map((tier, i) => (
             <Reveal key={tier.id} delay={i * 0.1} className="h-full">
               <TiltCard max={6} className="glass rounded-3xl p-6">
-                <div className={`h-1.5 w-14 rounded-full bg-gradient-to-r ${tier.accent}`} />
+                <div className="h-[3px] w-12 rounded-full bg-gold" />
                 <h3 className="font-display mt-4 text-xl font-bold">{tier.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed opacity-70">{tier.description}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {tier.skills.map((s) => (
-                    <span key={s} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] font-semibold dark:border-white/15 dark:bg-white/5">
+                    <span key={s} className="rounded-full border border-gold/40 bg-white/40 px-3 py-1.5 text-[13px] font-semibold dark:border-gold/30 dark:bg-white/5">
                       {s}
                     </span>
                   ))}

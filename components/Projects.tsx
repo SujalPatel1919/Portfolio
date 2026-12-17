@@ -1,119 +1,186 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Github, ExternalLink, Hammer, CalendarRange } from "lucide-react";
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import TiltCard from "./TiltCard";
-import { projects, categoryLabels, type ProjectCategory } from "@/data/projects";
+import Reveal from "./Reveal";
+import {
+  visibleProjects,
+  categoryLabels,
+  type Project,
+  type ProjectCategory,
+} from "@/data/projects";
 
 type Filter = "all" | ProjectCategory;
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "All Work" },
-  { id: "ai-data", label: "AI & Data" },
-  { id: "full-stack", label: "Full-Stack" },
-  { id: "mobile", label: "Mobile" },
-];
+
+/**
+ * Link safety: only https:// URLs (or same-site "/" paths) are ever rendered.
+ * javascript:, data:, vbscript:, protocol-relative and malformed values are dropped.
+ */
+function safeUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (url.startsWith("/") && !url.startsWith("//")) return url;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const isLive = project.status === "live";
+  const demoUrl = isLive ? safeUrl(project.demoUrl) : undefined;
+  const githubUrl = isLive ? safeUrl(project.githubUrl) : undefined;
+  const demoExternal = demoUrl?.startsWith("https://");
+
+  return (
+    <article className="glass flex h-full flex-col rounded-2xl p-6 transition-shadow hover:shadow-[0_16px_48px_rgba(46,36,16,0.12)] sm:p-8">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-[11px] font-bold tracking-[0.18em] text-gold-deep uppercase dark:text-gold-light">
+          {categoryLabels[project.category]}
+        </p>
+        <p className="font-mono text-xs opacity-55">{project.year}</p>
+      </div>
+
+      <h3 className="font-display mt-3 text-2xl font-bold tracking-tight">{project.title}</h3>
+
+      <p className="mt-2 flex items-center gap-2 text-[13px] font-semibold">
+        <span
+          aria-hidden
+          className={`h-2 w-2 rounded-full ${isLive ? "bg-emerald-500" : "bg-amber-500"}`}
+        />
+        {isLive ? "Live" : "In development"}
+      </p>
+
+      <p className="mt-4 text-[15px] leading-relaxed opacity-85">{project.description}</p>
+
+      <div className="mt-5">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase opacity-50">Problem</p>
+        <p className="mt-1.5 text-sm leading-relaxed opacity-75">{project.problem}</p>
+      </div>
+
+      <div className="mt-5">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase opacity-50">Highlights</p>
+        <ul className="mt-2 space-y-1.5 text-sm leading-relaxed opacity-85">
+          {project.highlights.map((h) => (
+            <li key={h} className="flex gap-2.5">
+              <span aria-hidden className="mt-px font-bold text-gold">—</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-5 mb-6 flex flex-wrap gap-1.5">
+        {project.stack.map((s) => (
+          <span
+            key={s}
+            className="rounded border border-gold/35 px-2 py-1 font-mono text-[11px] font-medium dark:border-gold/25"
+          >
+            {s}
+          </span>
+        ))}
+      </div>
+
+      {(demoUrl || githubUrl) && (
+        <div className="mt-auto flex flex-wrap gap-3 border-t border-gold/25 pt-6">
+          {demoUrl && (
+            <a
+              href={demoUrl}
+              {...(demoExternal ? { target: "_blank", rel: "noreferrer" } : {})}
+              className="btn-primary"
+            >
+              Live Demo <ArrowUpRight size={16} />
+            </a>
+          )}
+          {githubUrl && (
+            <a href={githubUrl} target="_blank" rel="noreferrer" className="btn-outline">
+              <Github size={16} /> Code
+            </a>
+          )}
+        </div>
+      )}
+      {!demoUrl && !githubUrl && (
+        <p className="mt-auto pt-6 text-sm font-medium opacity-60">
+          Link will be published here at launch.
+        </p>
+      )}
+    </article>
+  );
+}
 
 export default function Projects() {
   const [filter, setFilter] = useState<Filter>("all");
-  const visible = projects.filter((p) => filter === "all" || p.category === filter);
+
+  const presentCategories = useMemo(
+    () => [...new Set(visibleProjects.map((p) => p.category))],
+    []
+  );
+  const showFilters = presentCategories.length > 1;
+
+  const filters: { id: Filter; label: string }[] = [
+    { id: "all", label: "All Work" },
+    ...presentCategories.map((c) => ({ id: c as Filter, label: categoryLabels[c] })),
+  ];
+
+  const visible =
+    filter === "all"
+      ? visibleProjects
+      : visibleProjects.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="scroll-mt-24 py-20">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeading
-          eyebrow="Projects"
-          title="Proof of work, building in public"
-          blurb="One shipped project so far — this portfolio. The rest are honest in-development cards that turn into live case studies as each pillar gets built."
+          eyebrow="Proof of Work"
+          title="Selected work"
+          blurb="Shipped projects presented as case studies. A project appears here only once it is finished and deployed — new work is added in public as it ships."
         />
 
-        <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by pillar">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              role="tab"
-              aria-selected={filter === f.id}
-              onClick={() => setFilter(f.id)}
-              className={`rounded-full px-4.5 py-2 text-sm font-semibold transition ${filter === f.id ? "bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg shadow-violet-600/25" : "glass hover:scale-[1.03]"}`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        <motion.div layout className="grid gap-5 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p) => (
-              <motion.article
-                layout
-                key={p.id}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.3 }}
-                className={p.id === "portfolio" ? "md:col-span-2" : ""}
+        {showFilters && (
+          <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                role="tab"
+                aria-selected={filter === f.id}
+                onClick={() => setFilter(f.id)}
+                className={filter === f.id ? "btn-primary" : "btn-outline"}
               >
-                <TiltCard max={5} className="glass group overflow-hidden rounded-3xl">
-                  <div className={`h-2 bg-gradient-to-r ${p.accent}`} />
-                  <div className="p-6 sm:p-7">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                      <span className="rounded-full bg-violet-600/15 px-3 py-1 text-violet-500 dark:text-violet-300">{categoryLabels[p.category]}</span>
-                      <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 ${p.status === "live" ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-500"}`}>
-                        {p.status !== "live" && <Hammer size={12} />} {p.statusLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1 opacity-60"><CalendarRange size={12} /> {p.year}</span>
-                    </div>
-
-                    <h3 className="font-display mt-4 text-2xl font-bold tracking-tight">{p.title}</h3>
-                    <p className="mt-2 leading-relaxed opacity-80">{p.description}</p>
-                    <p className="mt-3 text-sm leading-relaxed opacity-65"><span className="font-bold opacity-90">The problem: </span>{p.problem}</p>
-
-                    <ul className="mt-4 space-y-1.5 text-sm opacity-80">
-                      {p.highlights.map((h) => (
-                        <li key={h} className="flex gap-2"><span className="mt-0.5 text-cyan-400">▸</span>{h}</li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {p.stack.map((s) => (
-                        <span key={s} className="rounded-md bg-white/8 px-2.5 py-1 text-xs font-semibold dark:bg-white/10">{s}</span>
-                      ))}
-                    </div>
-
-                    {p.status !== "live" && typeof p.progress === "number" && (
-                      <div className="mt-5">
-                        <div className="flex justify-between text-xs font-semibold opacity-70"><span>Roadmap progress</span><span>{p.progress}%</span></div>
-                        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
-                          <motion.div initial={{ width: 0 }} whileInView={{ width: `${p.progress}%` }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-                            className={`h-full rounded-full bg-gradient-to-r ${p.accent}`} />
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="mt-6 flex flex-wrap gap-3">
-                      {p.githubUrl && (
-                        <a href={p.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold transition hover:scale-[1.03] dark:bg-white/10">
-                          <Github size={16} /> GitHub
-                        </a>
-                      )}
-                      {p.demoUrl && (
-                        <a href={p.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white transition hover:scale-[1.03]">
-                          <ExternalLink size={16} /> Live Demo
-                        </a>
-                      )}
-                      {p.status !== "live" && (
-                        <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-white/25 px-4 py-2 text-sm font-medium opacity-70 dark:border-white/25">
-                          Follow along on GitHub — link added at launch
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </TiltCard>
-              </motion.article>
+                {f.label}
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        )}
+
+        {visible.length === 0 ? (
+          <div className="glass rounded-2xl p-10 text-center">
+            <p className="font-display text-lg font-bold">Nothing shipped in this category yet</p>
+            <p className="mx-auto mt-2 max-w-md text-sm opacity-70">
+              This section only lists finished, deployed work. The next project is being built now — it will appear here at launch.
+            </p>
+          </div>
+        ) : (
+          <motion.div
+            key={filter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className={
+              visible.length === 1
+                ? "mx-auto max-w-3xl"
+                : "grid gap-6 md:grid-cols-2"
+            }
+          >
+            {visible.map((p, i) => (
+              <Reveal key={p.id} delay={i * 0.08} className="h-full">
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
+          </motion.div>
+        )}
       </div>
     </section>
   );

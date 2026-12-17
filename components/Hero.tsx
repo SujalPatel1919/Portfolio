@@ -41,7 +41,7 @@ export default function Hero() {
   return (
     <section id="top" onMouseMove={onHeroMove} className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
       {/* gradient atmosphere */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_50%_at_20%_10%,rgba(139,92,246,.28),transparent),radial-gradient(50%_40%_at_85%_20%,rgba(34,211,238,.18),transparent),radial-gradient(55%_45%_at_50%_95%,rgba(232,121,249,.14),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_50%_at_20%_10%,rgba(201,162,39,.22),transparent),radial-gradient(50%_40%_at_85%_20%,rgba(227,194,106,.14),transparent),radial-gradient(55%_45%_at_50%_95%,rgba(140,106,31,.12),transparent)]" />
       <Scene3D />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.15fr_.85fr]">
@@ -78,7 +78,7 @@ export default function Hero() {
           <p className="mt-4 max-w-xl text-[16px] leading-relaxed opacity-75 sm:text-lg">{profile.headline}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-3 font-semibold text-white shadow-xl shadow-violet-600/25 transition hover:scale-[1.04]">
+            <a href="#projects" className="inline-flex items-center gap-2 btn-primary px-6 py-3">
               View Projects <ArrowDown size={17} />
             </a>
             <Link href="/resume" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition hover:scale-[1.04]">
@@ -91,7 +91,7 @@ export default function Hero() {
 
         {/* Avatar card with orbiting pillar badges */}
         <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative mx-auto w-full max-w-sm">
-          <TiltCard max={12} className="glass rounded-[28px] p-4 shadow-2xl shadow-violet-900/30">
+          <TiltCard max={12} className="glass rounded-[28px] p-4 shadow-2xl shadow-black/25">
             <div className="relative overflow-hidden rounded-[20px]">
               <Image
                 src={profile.avatarUrl}
@@ -107,7 +107,7 @@ export default function Hero() {
                   <p className="font-display font-bold leading-tight">{profile.name}</p>
                   <p className="text-xs opacity-80">@{profile.socials.githubUsername}</p>
                 </div>
-                <span className="glass rounded-full px-2.5 py-1 text-[11px] font-semibold text-white">B.Tech '28</span>
+                <span className="glass rounded-full px-2.5 py-1 text-[11px] font-semibold">B.Tech '28</span>
               </div>
             </div>
             <p className="px-2 pt-3 pb-1 text-center text-[13px] italic opacity-70">“{profile.tagline}”</p>
@@ -118,7 +118,7 @@ export default function Hero() {
             return (
               <div key={pillar} className={`absolute ${badgePositions[i]} animate-floaty`} style={{ animationDelay: `${i * 0.9}s` }}>
                 <span className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg">
-                  <Icon size={14} className="text-violet-400" /> {pillar}
+                  <Icon size={14} className="text-gold-deep dark:text-gold-light" /> {pillar}
                 </span>
               </div>
             );

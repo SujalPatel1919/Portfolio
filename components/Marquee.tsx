@@ -9,11 +9,11 @@ const items = [
 export default function Marquee() {
   const row = [...items, ...items];
   return (
-    <div aria-hidden className="relative overflow-hidden border-y border-white/10 bg-violet-600/10 py-3.5 dark:border-white/10">
+    <div aria-hidden className="relative overflow-hidden border-y border-gold/30 dark:border-gold/25 bg-gold/10 py-3.5 dark:border-gold/30 dark:border-gold/25">
       <div className="flex w-max animate-marquee gap-8 pr-8">
         {row.map((item, i) => (
           <span key={i} className="inline-flex items-center gap-8 text-sm font-semibold tracking-wide whitespace-nowrap">
-            {item} <Sparkle size={13} className="text-violet-400" />
+            {item} <Sparkle size={13} className="text-gold-deep dark:text-gold-light" />
           </span>
         ))}
       </div>

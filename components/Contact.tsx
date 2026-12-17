@@ -46,7 +46,7 @@ export default function Contact() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-[15px] placeholder:opacity-45 focus:border-violet-400 focus:outline-none dark:border-white/15 dark:bg-white/5";
+    "w-full rounded-xl border border-gold/40 bg-white/60 px-4 py-3 text-[15px] placeholder:opacity-45 focus:border-gold focus:outline-none dark:border-gold/30 dark:bg-white/5";
 
   return (
     <section id="contact" className="scroll-mt-24 py-20">
@@ -59,14 +59,14 @@ export default function Contact() {
                 <p className="text-xs font-bold tracking-widest uppercase opacity-60">Email me at</p>
                 {revealed ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                    <a href={`mailto:${email}`} className="font-display text-lg font-bold break-all text-violet-500 underline-offset-4 hover:underline dark:text-violet-300">{email}</a>
+                    <a href={`mailto:${email}`} className="font-display text-lg font-bold break-all text-gold-deep dark:text-gold-light underline-offset-4 hover:underline dark:text-gold-light">{email}</a>
                     <button type="button" onClick={copyEmail} aria-label="Copy email address" className="glass rounded-full p-2 transition hover:scale-110">
                       {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
                     </button>
                     {copied && <span className="text-xs font-semibold text-emerald-500">Copied!</span>}
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setRevealed(true)} className="mt-3 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 font-semibold text-white transition hover:scale-[1.03]">
+                  <button type="button" onClick={() => setRevealed(true)} className="mt-3 inline-flex items-center gap-2 btn-primary">
                     <Eye size={16} /> Reveal email address
                   </button>
                 )}
@@ -77,7 +77,7 @@ export default function Contact() {
                   <span className="block text-xs font-bold tracking-widest uppercase opacity-60">LinkedIn</span>
                   <span className="font-display mt-1 block text-lg font-bold">Connect with me</span>
                 </span>
-                <Linkedin size={26} className="text-sky-500 transition group-hover:scale-110" />
+                <Linkedin size={26} className="text-gold-deep dark:text-gold-light transition group-hover:scale-110" />
               </a>
 
               <div className="glass rounded-3xl p-6">
@@ -109,7 +109,7 @@ export default function Contact() {
               </label>
 
               <button type="submit" disabled={status === "sending"}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:scale-[1.03] disabled:opacity-60">
+                className="mt-5 inline-flex items-center gap-2 btn-primary px-6 py-3 disabled:opacity-60">
                 {status === "sending" ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>

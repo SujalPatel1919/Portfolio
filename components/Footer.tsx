@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/10 py-10 dark:border-white/10">
+    <footer className="border-t border-gold/30 dark:border-gold/25 py-10 dark:border-gold/30 dark:border-gold/25">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 text-center">
         <p className="font-display text-lg font-bold"><span className="gradient-text">SP</span> · {profile.name}</p>
         <p className="max-w-md text-sm opacity-65">B.Tech CSE '28, {profile.university} · {profile.location} · Built with Next.js, TypeScript & Three.js</p>

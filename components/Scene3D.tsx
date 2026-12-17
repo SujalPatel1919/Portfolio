@@ -30,13 +30,13 @@ export default function Scene3D() {
 
     const knot = new THREE.Mesh(
       new THREE.TorusKnotGeometry(2.4, 0.62, 140, 18),
-      new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.34 })
+      new THREE.MeshBasicMaterial({ color: 0xc9a227, wireframe: true, transparent: true, opacity: 0.36 })
     );
     group.add(knot);
 
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(3.7, 0.035, 10, 120),
-      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.7 })
+      new THREE.MeshBasicMaterial({ color: 0xe3c26a, transparent: true, opacity: 0.75 })
     );
     ring.rotation.x = Math.PI / 2.4;
     group.add(ring);
@@ -55,7 +55,7 @@ export default function Scene3D() {
     pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const particles = new THREE.Points(
       pGeo,
-      new THREE.PointsMaterial({ color: 0xa5b4fc, size: 0.045, transparent: true, opacity: 0.85 })
+      new THREE.PointsMaterial({ color: 0xd9be7a, size: 0.045, transparent: true, opacity: 0.85 })
     );
     scene.add(particles);
 

@@ -53,14 +53,12 @@ export const skillTiers = [
     id: "fundamentals",
     title: "Fundamentals Learned",
     description: "Covered at university — comfortable writing and reasoning with these.",
-    accent: "from-violet-500 to-purple-500",
     skills: ["Python", "Java", "C++", "OOP", "Git & GitHub"],
   },
   {
     id: "learning",
     title: "Currently Learning",
     description: "In progress right now. Next.js/TypeScript below is proven by this very portfolio.",
-    accent: "from-cyan-400 to-sky-500",
     skills: [
       "Full-Stack Development",
       "Next.js",
@@ -75,7 +73,6 @@ export const skillTiers = [
     id: "building",
     title: "Building Toward",
     description: "The four pillars I'm targeting for internships — each gets a shipped project.",
-    accent: "from-fuchsia-500 to-pink-500",
     skills: ["AI / ML", "Data Analytics", "Full-Stack Apps", "Mobile Apps"],
   },
 ] as const;

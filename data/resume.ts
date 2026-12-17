@@ -1,5 +1,5 @@
 import { profile, skillTiers, timeline, getEmail } from "./profile";
-import { projects } from "./projects";
+import { visibleProjects, categoryLabels } from "./projects";
 
 /**
  * Resume content is DERIVED from profile/projects data, so editing those
@@ -31,9 +31,10 @@ export const resume = {
     label: tier.title,
     items: [...tier.skills],
   })),
-  projects: projects.map((p) => ({
+  // Only published projects appear on the resume — hidden/planned ones never leak in.
+  projects: visibleProjects.map((p) => ({
     title: p.title,
-    category: p.statusLabel,
+    category: categoryLabels[p.category],
     stack: p.stack.join(" · "),
     bullets:
       p.status === "live"

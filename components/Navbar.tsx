@@ -35,7 +35,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-6 text-sm font-medium md:flex">
           {links.map(([label, href]) => (
-            <a key={href} href={href} className="opacity-80 transition hover:text-violet-400 hover:opacity-100">{label}</a>
+            <a key={href} href={href} className="opacity-80 transition hover:text-gold-deep dark:hover:text-gold-light hover:opacity-100">{label}</a>
           ))}
         </div>
 
@@ -43,7 +43,7 @@ export default function Navbar() {
           <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="glass hidden rounded-full p-2.5 transition hover:scale-105 sm:block"><Github size={17} /></a>
           <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="glass hidden rounded-full p-2.5 transition hover:scale-105 sm:block"><Linkedin size={17} /></a>
           <ThemeToggle />
-          <Link href="/resume" className="no-print hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:scale-[1.03] sm:inline-flex">
+          <Link href="/resume" className="no-print hidden items-center gap-1.5 btn-primary px-4 py-2 sm:inline-flex">
             <Download size={15} /> Resume
           </Link>
           <button type="button" className="glass rounded-full p-2.5 md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -58,7 +58,7 @@ export default function Navbar() {
             {links.map(([label, href]) => (
               <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/10">{label}</a>
             ))}
-            <Link href="/resume" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-2.5 font-semibold text-white">
+            <Link href="/resume" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 btn-primary rounded-xl">
               <Download size={16} /> View Resume
             </Link>
           </div>

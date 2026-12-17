@@ -49,7 +49,7 @@ export default async function GitHubStats() {
           {cards.map((c, i) => (
             <Reveal key={c.label} delay={i * 0.07}>
               <div className="glass spotlight h-full rounded-3xl p-6 text-center">
-                <c.icon className="mx-auto text-violet-400" size={24} />
+                <c.icon className="mx-auto text-gold-deep dark:text-gold-light" size={24} />
                 <p className="font-display mt-3 text-3xl font-bold">{c.value ?? "—"}</p>
                 <p className="mt-1 text-xs font-semibold tracking-wide uppercase opacity-60">{c.label}</p>
               </div>

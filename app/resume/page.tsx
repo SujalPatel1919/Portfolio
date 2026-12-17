@@ -6,7 +6,7 @@ import { resume } from "@/data/resume";
 import { profile } from "@/data/profile";
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-6 border-b-2 border-violet-600 pb-1 text-[13px] font-bold tracking-[0.18em] text-violet-700 uppercase">{children}</h2>;
+  return <h2 className="mt-6 border-b-2 border-gold pb-1 text-[13px] font-bold tracking-[0.18em] text-gold-deep uppercase">{children}</h2>;
 }
 
 export default function ResumePage() {
@@ -16,7 +16,7 @@ export default function ResumePage() {
         <Link href="/" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-zinc-800 shadow transition hover:scale-[1.03] dark:bg-zinc-800 dark:text-zinc-100">
           <ArrowLeft size={16} /> Back to portfolio
         </Link>
-        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:scale-[1.03]">
+        <button type="button" onClick={() => window.print()} className="btn-primary">
           <Printer size={16} /> Download / Print PDF
         </button>
       </div>
@@ -28,12 +28,12 @@ export default function ResumePage() {
       <article className="resume-sheet mx-auto w-[min(820px,94vw)] bg-white p-8 text-zinc-900 shadow-2xl sm:p-11">
         <header className="text-center">
           <h1 className="font-display text-[34px] leading-none font-bold tracking-tight">{resume.name}</h1>
-          <p className="mt-2 text-[15px] font-semibold text-violet-700">{resume.title}</p>
+          <p className="mt-2 text-[15px] font-semibold text-gold-deep">{resume.title}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-zinc-600">
             <span className="inline-flex items-center gap-1"><MapPin size={13} /> {resume.location}</span>
-            <a className="inline-flex items-center gap-1 hover:text-violet-700" href={`mailto:${resume.email}`}><Mail size={13} /> {resume.email}</a>
-            <a className="inline-flex items-center gap-1 hover:text-violet-700" href={resume.github} target="_blank" rel="noreferrer"><Github size={13} /> github.com/{profile.socials.githubUsername}</a>
-            <a className="inline-flex items-center gap-1 hover:text-violet-700" href={resume.linkedin} target="_blank" rel="noreferrer"><Linkedin size={13} /> LinkedIn</a>
+            <a className="inline-flex items-center gap-1 hover:text-gold-deep" href={`mailto:${resume.email}`}><Mail size={13} /> {resume.email}</a>
+            <a className="inline-flex items-center gap-1 hover:text-gold-deep" href={resume.github} target="_blank" rel="noreferrer"><Github size={13} /> github.com/{profile.socials.githubUsername}</a>
+            <a className="inline-flex items-center gap-1 hover:text-gold-deep" href={resume.linkedin} target="_blank" rel="noreferrer"><Linkedin size={13} /> LinkedIn</a>
           </div>
         </header>
 
@@ -65,9 +65,9 @@ export default function ResumePage() {
           {resume.projects.map((p) => (
             <div key={p.title}>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[15px] font-bold">{p.title} <span className="text-[12px] font-semibold text-violet-700">({p.category})</span></p>
+                <p className="text-[15px] font-bold">{p.title} <span className="text-[12px] font-semibold text-gold-deep">({p.category})</span></p>
               </div>
-              <p className="text-[12.5px] font-semibold text-cyan-700">{p.stack}</p>
+              <p className="text-[12.5px] font-semibold text-[#8a7a52]">{p.stack}</p>
               <ul className="mt-0.5 list-disc space-y-0.5 pl-5 text-[14px] text-zinc-700">
                 {p.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>

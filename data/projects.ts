@@ -1,8 +1,25 @@
 /**
- * Project data — edit here, the homepage (filter + cards) updates automatically.
- * STATUS MATTERS: only "live" projects get demo/GitHub buttons.
- * "building" / "planned" cards are shown honestly as in-development roadmap items,
- * never dressed up as finished work.
+ * ============================================================
+ *  PROJECTS — only YOU can change these (by editing this file
+ *  in your GitHub repo). There is no admin panel, no upload
+ *  form, and no API that accepts new projects — so nobody
+ *  else can add, edit, or inject a project on your site.
+ *
+ *  HOW TO PUBLISH A NEW PROJECT (when it's actually finished):
+ *    1. Copy any block below.
+ *    2. Set status: "live" and visible: true.
+ *    3. Add real https:// GitHub + live-demo URLs.
+ *    4. Commit + push. It appears on the site + resume automatically.
+ *
+ *  SAFETY RULES BUILT IN:
+ *    - Secure by default: a project shows ONLY if visible === true.
+ *      Forgetting the flag keeps it hidden (fail-closed).
+ *    - Buttons render only for status "live" projects, and only
+ *      for validated https:// (or same-site "/") URLs. Anything
+ *      else (javascript:, data:, malformed) is silently dropped.
+ *    - No HTML is ever injected from this file — text is rendered
+ *      as plain React text, so markup/scripts can't execute.
+ * ============================================================
  */
 
 export type ProjectCategory = "ai-data" | "full-stack" | "mobile";
@@ -19,16 +36,17 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   status: ProjectStatus;
-  statusLabel: string;
+  /** Publish switch — ONLY the repo owner flips this. Default absent = hidden. */
+  visible?: boolean;
   year: string;
   description: string;
   problem: string;
   stack: string[];
   highlights: string[];
-  accent: string;
   githubUrl?: string;
   demoUrl?: string;
-  progress?: number; // 0-100, only for building/planned
+  /** Roadmap % shown only while hidden/in-development notes are referenced in your README. */
+  progress?: number;
 }
 
 export const projects: Project[] = [
@@ -37,30 +55,34 @@ export const projects: Project[] = [
     title: "3D Portfolio Website",
     category: "full-stack",
     status: "live",
-    statusLabel: "Live — you are looking at it",
+    visible: true,
     year: "2026",
     description:
-      "A 3D, animated portfolio built with Next.js — with a rotating-roles hero, a real-time 3D scene, tilt cards, dark mode, a printable resume page generated from the same data, and a working contact form.",
+      "A cream-and-gold, glass-style portfolio built with Next.js — animated 3D hero, rotating-role headline, dark/light themes matched to my GitHub profile, a printable resume generated from the same data, and a validated contact form.",
     problem:
-      "A student with fundamentals but no shipped projects needs proof of work recruiters can open in 10 seconds — on mobile, without a login.",
+      "A student with fundamentals but no shipped projects needs proof of work a recruiter can judge in under a minute — on mobile, with no login.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Framer Motion"],
     highlights: [
-      "Real-time 3D hero scene (Three.js) that degrades gracefully on mobile",
-      "Single data source drives both the website and the one-page resume",
+      "Real-time 3D hero scene that degrades gracefully on mobile and respects reduced-motion settings",
+      "Single data source drives both the website and the one-page resume — they can never disagree",
       "Server-side contact form with validation and honeypot anti-spam",
-      "Live GitHub stats fetched from the GitHub API",
+      "Live GitHub statistics fetched from the GitHub API",
     ],
-    accent: "from-violet-500 via-fuchsia-500 to-cyan-400",
-    // TODO: point this to the repo once the portfolio is pushed to GitHub.
+    // TODO: replace with this repo's URL once pushed (https://github.com/SujalPatel1919/sujal-patel-portfolio).
     githubUrl: "https://github.com/SujalPatel1919",
+    // TODO: replace "/" with the deployed Vercel URL after deploying.
+    demoUrl: "/",
     progress: 100,
   },
+
+  // ---- Hidden until shipped. Flip visible:true + status:"live" to publish. ----
+
   {
     id: "data-dashboard",
     title: "Data Analysis Dashboard",
     category: "ai-data",
     status: "building",
-    statusLabel: "In development",
+    visible: false,
     year: "Next",
     description:
       "Planned: analyse a real-world dataset end-to-end in Python — cleaning, exploratory analysis, clear charts, and written insights a non-technical reader can act on.",
@@ -72,15 +94,15 @@ export const projects: Project[] = [
       "A dashboard/report with charts and takeaways",
       "Honest write-up of findings, not just code",
     ],
-    accent: "from-cyan-400 to-sky-600",
     progress: 15,
   },
+
   {
     id: "ai-fullstack-app",
     title: "AI-Powered Web App",
     category: "full-stack",
     status: "planned",
-    statusLabel: "Planned",
+    visible: false,
     year: "Upcoming",
     description:
       "Planned: a full-stack web app with a genuinely useful AI feature — pick a problem (study help, notes, planning), build the UI, API and data layer around it.",
@@ -92,15 +114,15 @@ export const projects: Project[] = [
       "One focused AI feature, done well",
       "Deployed live with a README case study",
     ],
-    accent: "from-violet-500 to-indigo-600",
     progress: 0,
   },
+
   {
     id: "flutter-app",
     title: "Flutter Mobile App",
     category: "mobile",
     status: "planned",
-    statusLabel: "Planned",
+    visible: false,
     year: "Upcoming",
     description:
       "Planned: a small but polished cross-platform app built with Dart + Flutter — clean UI, real state management, and a use case from everyday student life.",
@@ -112,7 +134,9 @@ export const projects: Project[] = [
       "Polished, responsive mobile UI",
       "Demo video + GitHub repo with setup steps",
     ],
-    accent: "from-fuchsia-500 to-pink-600",
     progress: 0,
   },
 ];
+
+/** Only explicitly-published projects ever reach the UI or the resume. */
+export const visibleProjects = projects.filter((p) => p.visible === true);
