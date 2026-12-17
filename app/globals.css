@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f5fc;
+  --fg: #14121f;
+}
+html.dark {
+  --bg: #07070d;
+  --fg: #f4f4f8;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: #8b5cf6; color: #fff; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0b0b14; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#8b5cf6,#22d3ee); border-radius: 8px; }
+
+/* Layered 3D extruded type for the hero name */
+.text-3d {
+  text-shadow:
+    1px 1px 0 #7c3aed, 2px 2px 0 #7c3aed, 3px 3px 0 #6d28d9,
+    4px 4px 0 #6d28d9, 5px 5px 0 #5b21b6, 6px 6px 0 #5b21b6,
+    8px 8px 18px rgba(139,92,246,.45), 14px 14px 36px rgba(34,211,238,.28);
+}
+html:not(.dark) .text-3d {
+  text-shadow:
+    1px 1px 0 #c4b5fd, 2px 2px 0 #c4b5fd, 3px 3px 0 #a78bfa,
+    4px 4px 0 #a78bfa, 6px 6px 14px rgba(139,92,246,.35);
+}
+
+.glass {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
+}
+html:not(.dark) .glass {
+  background: rgba(255,255,255,.72);
+  border-color: rgba(15,23,42,.10);
+  box-shadow: 0 10px 40px rgba(15,23,42,.08);
+}
+
+.spotlight { position: relative; overflow: hidden; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(139,92,246,.22), transparent 45%);
+  opacity: 0; transition: opacity .3s; pointer-events: none;
+}
+.spotlight:hover::before { opacity: 1; }
+
+.gradient-text {
+  background: linear-gradient(92deg,#a78bfa,#22d3ee 55%,#e879f9);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.tilt-wrap { perspective: 1100px; }
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+  will-change: transform;
+}
+
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- Resume print: only the resume sheet prints ---- */
+@media print {
+  body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .resume-sheet { box-shadow: none !important; margin: 0 !important; width: 100% !important; padding: 0 !important; }
+  @page { margin: 14mm; }
+}
