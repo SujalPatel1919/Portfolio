@@ -1,131 +1,67 @@
-# Sujal Patel — Portfolio Website
+<p align="center">
+  <img src="https://avatars.githubusercontent.com/u/193693800?v=4" width="120" height="120" alt="Sujal Patel" />
+</p>
 
-A 3D, animated portfolio for **Sujal Patel** (B.Tech CSE '28, Karnavati University) — targeting internships across **AI/ML · Data Analytics · Full-Stack · Mobile**.
+<h1 align="center">Sujal Patel</h1>
 
-Built with Next.js 15, TypeScript, Tailwind CSS, Three.js (real-time 3D hero), and Framer Motion. The cream-and-gold theme matches the GitHub profile (`SujalPatel1919/profile/config.json`): light `#FFFBF2`/`#C9A227`, dark `#171208`/`#E3C26A`.
+<p align="center">
+  <b>B.Tech Computer Science ’28 · Karnavati University · Gujarat, India</b><br/>
+  AI/ML · Data Analytics · Full-Stack Development · Mobile App Development
+</p>
 
-## Features
+<p align="center">
+  <i>“Dreaming’s fine, just don’t expect it to happen without putting in the work.”</i>
+</p>
 
-- **3D hero** — Three.js torus-knot + particle scene with mouse parallax, extruded 3D name type that leans with your cursor, rotating role headline, and your GitHub avatar in a 3D-tilt card with orbiting pillar badges
-- **All 4 pillars, equal** — Projects filter (`AI & Data / Full-Stack / Mobile`), skills bento grid, equal colour-coding throughout
-- **Professional project cards** — flat glass surfaces, solid + outline buttons, no tilt/rainbow gradients; unfinished projects stay hidden until shipped (see "Adding a project safely" below)
-- **Honest content** — skills shown as *Fundamentals / Currently Learning / Building Toward* (no fake mastery bars)
-- **Resume page (`/resume`)** — printable one-page A4 resume generated from the *same* data files as the website, so site and resume never disagree. "Download / Print PDF" button included
-- **Contact section** — working form (validation + anti-spam honeypot) that emails you via Resend or Formspree (see `.env.example`), plus a click-to-reveal email button so the address isn't scraped from page source, and LinkedIn
-- **Live GitHub stats** — public repos / followers fetched server-side from the GitHub API (hourly revalidation) with a graceful fallback
-- **Dark mode by default** + light toggle, mobile-first, `prefers-reduced-motion` respected, SEO metadata + auto-generated Open Graph image for LinkedIn sharing
+<p align="center">
+  <a href="https://github.com/SujalPatel1919"><img src="https://img.shields.io/badge/GitHub-SujalPatel1919-171208?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/sujal-patel-aa4056377/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="mailto:sujalpatel1498@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-C9A227?style=for-the-badge&logo=gmail&logoColor=171208" alt="Email" /></a>
+</p>
 
-## Quick start
+---
 
-```bash
-npm install
-npm run dev     # http://localhost:3000  (portfolio)
-                # http://localhost:3000/resume  (resume)
-npm run build   # production build
-npm run start   # serve the production build
-```
+## About this project
 
-## Make it yours — edit ONE place
+This repository is my **personal portfolio website** — a 3D, animated site built with Next.js that presents my work across four areas: **AI/ML, Data Analytics, Full-Stack Development, and Mobile Apps**. It was designed to answer a recruiter’s first questions in seconds: who I am, what I’m building, what I’ve already shipped, and how to reach me.
 
-Everything (homepage **and** resume) is driven by:
+The design follows my GitHub profile identity — a warm **cream-and-gold** theme (`#FFFBF2` / `#C9A227` in light mode, `#171208` / `#E3C26A` in dark mode) with glass surfaces, a real-time WebGL hero scene, and typography set in Space Grotesk + Inter.
 
-| File | Edit this to change |
+## What’s inside
+
+- **3D hero** — a live Three.js wireframe scene with mouse parallax, extruded 3D name type, a rotating headline across my four roles, and my GitHub avatar in a tilting glass card with orbiting skill badges
+- **About & Journey** — my story as a B.Tech ’28 student, education timeline, learning path, and project experience
+- **Skills, honestly organized** — *Fundamentals Learned* (Python, Java, C++, OOP) · *Data & AI/ML Tools Used* (Pandas, NumPy, SQL, Matplotlib, scikit-learn, TensorFlow, AWS) · *Currently Learning* (Next.js, React, TypeScript, Dart, Flutter)
+- **Proof of Work** — shipped projects presented as case studies (problem, highlights, stack, live demo + code), with category filters that appear automatically as more work ships
+- **Certificates & Achievements** — Smart India Hackathon 2026 (Team Codeblooded, Top 100, Karnavati University) and my Deloitte Data Analytics simulation certificate
+- **Live GitHub stats** — repository and follower counts fetched from the GitHub API
+- **Printable resume** — a clean one-page A4 resume generated from the *same data* as this website, so the site and resume can never disagree
+- **Contact section** — a validated contact form with anti-spam protection, plus LinkedIn and a click-to-reveal email
+
+## Tech stack
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-171208?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white" alt="Three.js" />
+  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+</p>
+
+| Layer | Technologies |
 |---|---|
-| `data/profile.ts` | Name, roles, about, skills, education timeline, socials, email, avatar |
-| `data/projects.ts` | Projects, categories, stack, status (`live` / `building` / `planned`), progress, links |
-| `data/resume.ts` | Derived automatically — rarely touch directly |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling & motion | Tailwind CSS, Framer Motion, custom glass/3D CSS |
+| 3D | Three.js (WebGL hero scene, disposed cleanly, reduced-motion safe) |
+| Data | Single-source TypeScript data files driving site **and** resume; GitHub REST API for live stats |
+| Deployment | Vercel |
 
-> `TODO:` comments in those files mark the placeholders to fill in (hackathon details, portfolio repo link).
+## About me
 
-## Contact form email (one-time setup)
+I’m a Computer Science student at **Karnavati University (B.Tech, Class of 2028)** building across AI/ML, data analytics, full-stack web, and mobile apps. I’ve used data/ML tools (Pandas, NumPy, SQL, scikit-learn, TensorFlow and more) through coursework and projects, completed the **Deloitte Data Analytics job simulation**, finished a semester **AI-powered scam-call detection** team project (my part: app/UI and backend), and competed with **Team Codeblooded** in the **Smart India Hackathon 2026 preliminary round**, where we were nominated among the **Top 100 teams** representing Karnavati University.
 
-The form needs an email provider — without one it honestly tells visitors to email you directly instead of pretending to send. Pick one in Vercel → Settings → Environment Variables (see `.env.example`):
+I don’t claim mastery in any single language yet — I’m building strong fundamentals and proving them with shipped projects, one pillar at a time. **Open to internships** across AI/ML, Data Analytics, Full-Stack, and Mobile App Development.
 
-- **Resend** — set `RESEND_API_KEY` (+ optional `CONTACT_FROM_EMAIL`)
-- **Formspree** — set `FORMSPREE_ENDPOINT`
-
-## Permanent deployment on Vercel (free, ~5 minutes, one-time)
-
-Your site is permanent as long as the GitHub repo + Vercel project exist.
-Every push to `main` auto-deploys to production; other branches/PRs get
-preview URLs. `vercel.json` + `.nvmrc` pin the framework, build commands,
-region (Mumbai `bom1` — closest to Gujarat), and Node 22 so deploys stay
-reproducible.
-
-### Step 1 — Push this repo to your GitHub
-1. Turn on **2FA** for your GitHub account (Settings → Password and authentication) — this protects the repo.
-2. On github.com create a **new public repo** named `sujal-patel-portfolio` (do *not* tick "initialize with README" — this folder already has history).
-3. In this folder, run:
-   ```bash
-   git remote add origin https://github.com/SujalPatel1919/sujal-patel-portfolio.git
-   git push -u origin main
-   ```
-
-### Step 2 — Import into Vercel
-1. Sign up / log in at [vercel.com](https://vercel.com) **with your GitHub account** (so future pushes auto-deploy).
-2. **Add New… → Project → Import** your `sujal-patel-portfolio` repo.
-3. Framework preset should auto-detect **Next.js** (also pinned in `vercel.json`). Leave root directory as `./`. Click **Deploy** and wait ~1–2 minutes.
-4. Vercel gives you a permanent URL like `sujal-patel-portfolio.vercel.app`.
-
-### Step 3 — Point the site metadata at the live URL
-In `app/layout.tsx`, `app/robots.ts`, and `app/sitemap.ts`, replace the
-placeholder `https://sujal-patel.vercel.app` with your real Vercel URL (or a
-custom domain), commit, and push — Vercel redeploys automatically. This fixes
-Open Graph/canonical/sitemap URLs for LinkedIn sharing.
-
-### Step 4 — (Optional but recommended) Email for the contact form
-Vercel project → **Settings → Environment Variables** → add *either* a
-Resend key (`RESEND_API_KEY`, plus `CONTACT_FROM_EMAIL`) *or* a Formspree
-endpoint (`FORMSPREE_ENDPOINT`) — see `.env.example`. Apply to Production,
-then **Deployments → ⋯ → Redeploy**. Never prefix these with `NEXT_PUBLIC_`
-(that would expose them in the browser).
-
-### Step 5 — Optional extras
-- **Custom domain:** Vercel project → Settings → Domains → add yours and follow the DNS steps at your registrar.
-- **Rollback:** Deployments tab → ⋯ on any older production deploy → *Promote to Production*.
-- **Add the live URL** to your LinkedIn Featured section and GitHub profile README.
-
-### Security baseline (already built in)
-CSP + `nosniff`/`DENY`/HSTS/referrer/permissions headers (`next.config.ts`),
-https-only validated links, plain-text rendering (no HTML injection),
-hardened contact API (type checks, body-size cap, header-injection stripping,
-rate limiting, honeypot, provider timeouts), WebGL failure guards, error
-boundary + custom 404, and **0 known vulnerabilities** in `npm audit`
-(PostCSS pinned via `overrides` in `package.json`).
-
-## Roadmap (next projects to feature)
-
-1. ✅ This portfolio (Full-Stack)
-2. ⏳ Data Analysis Dashboard — Python/Pandas (AI & Data)
-3. ⏳ AI-Powered Web App — Next.js + AI feature (Full-Stack)
-4. ⏳ Flutter Mobile App — Dart/Flutter (Mobile)
-
-### Adding a project safely (only you can do this)
-
-Unfinished projects live in `data/projects.ts` with `visible: false`. That is a
-**secure-by-default** publish switch: a project appears on the site and resume
-**only** if `visible: true` is explicitly set.
-
-- There is **no admin panel, submission form, or API** that can add projects —
-  publishing requires editing this file in your own GitHub repo (your account,
-  your password/2FA, git history). Nobody else can publish or alter projects.
-- Links are validated at render time: only `https://` (or same-site `/`) URLs
-  become buttons, and only for `status: "live"` projects. `javascript:`/`data:`
-  or malformed URLs are silently dropped. Text is rendered as plain React text
-  (never raw HTML), so markup/script injection through project fields can't execute.
-- Security headers (nosniff, frame denial, referrer policy, HSTS) are set in
-  `next.config.ts`.
-
-To publish when a project truly ships: set `status: "live"` + `visible: true`,
-add real GitHub/live-demo URLs, commit, push. The card, category filter (it
-auto-appears when you have 2+ categories), and resume update themselves.
-
-## Structure
-
-```
-app/            page.tsx (home), resume/, api/contact/, layout + OG image
-components/     Navbar, Hero + Scene3D, Marquee, About, Skills, Projects, Journey,
-                GitHubStats, Contact, Footer, TiltCard, Reveal, ThemeToggle
-data/           profile.ts · projects.ts · resume.ts   ← edit these
-public/
-```
+<p align="center">
+  <b>GitHub:</b> github.com/SujalPatel1919 &nbsp;·&nbsp; <b>LinkedIn:</b> linkedin.com/in/sujal-patel-aa4056377
+</p>
