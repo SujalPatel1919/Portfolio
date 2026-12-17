@@ -92,6 +92,20 @@ export default function ResumePage() {
           </>
         )}
 
+        {resume.certifications.length > 0 && (
+          <>
+            <Heading>Certifications</Heading>
+            {resume.certifications.map((c) => (
+              <div key={c.title} className="mt-2.5">
+                <p className="text-[15px] font-bold">{c.title} <span className="font-semibold text-zinc-600">— {c.issuer}</span></p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[14px] text-zinc-700">
+                  {c.bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              </div>
+            ))}
+          </>
+        )}
+
         <p className="mt-8 border-t border-zinc-200 pt-3 text-center text-[12px] text-zinc-400">
           Full portfolio with project case studies: {profile.socials.github}
         </p>

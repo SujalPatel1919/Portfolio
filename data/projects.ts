@@ -75,7 +75,31 @@ export const projects: Project[] = [
     progress: 100,
   },
 
-  // ---- Hidden until shipped. Flip visible:true + status:"live" to publish. ----
+  // ---- Hidden until published on HIS GitHub. Flip visible:true + status:"live" to publish. ----
+
+  {
+    // Finished 5th-semester team project. Sujal's role: App/UI & Backend.
+    // Code is currently with teammates — publish only after a copy is on
+    // SujalPatel1919's GitHub. TODO: add model stack (teammates' part),
+    // exact features, screenshots/demo, and repo URL before flipping visible.
+    id: "scam-call-detection",
+    title: "AI-Powered Scam Call Detection",
+    category: "ai-data",
+    status: "building",
+    visible: false,
+    year: "5th Sem",
+    description:
+      "Finished semester team project that uses AI to detect scam calls. Sujal's part: app/UI and backend layer integrating the detection model built by teammates.",
+    problem:
+      "Phone scams are hard to spot in the moment — give a user a fast, clear warning signal during or right after a suspicious call.",
+    stack: ["App / UI", "Backend", "AI Model Integration"],
+    highlights: [
+      "Built the app/UI and backend layer of a finished team project",
+      "Integrated the AI scam-detection model into a usable flow",
+      "End-to-end semester project: scope, build, and finish — not a tutorial clone",
+    ],
+    progress: 80,
+  },
 
   {
     id: "data-dashboard",

@@ -14,7 +14,7 @@ export const resume = {
   linkedin: profile.socials.linkedin,
   github: profile.socials.github,
   summary:
-    "Computer Science student (Karnavati University, B.Tech '28) building across AI/ML, data analytics, full-stack web, and mobile apps. Fundamentals in Python, Java, C++ and OOP; currently learning full-stack development with Next.js/TypeScript and mobile development with Dart/Flutter. Seeking internships where I can ship real, useful products.",
+    "Computer Science student (Karnavati University, B.Tech '28) building across AI/ML, data analytics, full-stack web, and mobile apps. Fundamentals in Python, Java, C++ and OOP; data/ML tools used in coursework and projects (Pandas, NumPy, SQL, Matplotlib, scikit-learn, TensorFlow), including a completed Deloitte Data Analytics simulation and a finished AI scam-call detection team project (app/UI & backend). Currently learning full-stack development with Next.js/TypeScript and mobile development with Dart/Flutter. Seeking internships where I can ship real, useful products.",
   education: [
     {
       school: profile.university,
@@ -42,6 +42,13 @@ export const resume = {
         : [`${p.description}`],
     link: p.githubUrl,
   })),
+  certifications: timeline
+    .filter((t) => t.tag === "Certification")
+    .map((t) => ({
+      title: t.title,
+      issuer: t.subtitle,
+      bullets: [t.description],
+    })),
   experience: timeline
     .filter((t) => t.tag === "Experience")
     .map((t) => ({

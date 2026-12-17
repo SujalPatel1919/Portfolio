@@ -12,7 +12,7 @@ export default function Skills() {
         <SectionHeading
           eyebrow="Skills"
           title="Honest skills, organized by stage"
-          blurb="No fake mastery percentages. Fundamentals I've learned, skills I'm learning right now (this site proves the Next.js ones), and the pillars I'm building toward."
+          blurb="No fake mastery percentages. Programming fundamentals, data & AI/ML tools I've used in coursework and projects, and skills I'm learning right now — this site itself proves the Next.js ones."
         />
         <div className="grid gap-5 md:grid-cols-3">
           {skillTiers.map((tier, i) => (

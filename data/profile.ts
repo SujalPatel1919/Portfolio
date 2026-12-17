@@ -28,7 +28,7 @@ export const profile = {
   tagline: "Dreaming's fine, just don't expect it to happen without putting in the work.",
   about: [
     "I'm a Computer Science student (B.Tech '28, Karnavati University) who enjoys building across the stack — from data and AI/ML, to full-stack web apps, to mobile apps with Flutter. I don't claim mastery in any single language yet; instead, I'm building strong fundamentals and proving them with real projects, one pillar at a time.",
-    "So far I've learned Python, Java, C++ and OOP at university. Right now I'm learning full-stack development (this portfolio is built with Next.js + TypeScript) and Dart/Flutter for mobile. My goal is an internship where I can turn that learning into shipped, useful products.",
+    "So far I've learned Python, Java, C++ and OOP at university, and used data/ML tools — Pandas, NumPy, SQL, Matplotlib, scikit-learn and TensorFlow — in coursework and projects, including a completed Deloitte Data Analytics job simulation and a finished 5th-semester AI scam-call detection team project (my part: app/UI and backend). Right now I'm learning full-stack development (this portfolio is built with Next.js + TypeScript) and Dart/Flutter for mobile. My goal is an internship where I can turn that learning into shipped, useful products.",
   ],
   // TODO: replace with a real photo later if you want — for now your GitHub avatar is used everywhere.
   avatarUrl:
@@ -56,6 +56,22 @@ export const skillTiers = [
     skills: ["Python", "Java", "C++", "OOP", "Git & GitHub"],
   },
   {
+    id: "data-ml",
+    title: "Data & AI/ML Tools Used",
+    description:
+      "Used repeatedly in coursework and projects — including the Deloitte Data Analytics simulation and semester ML project work.",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "SQL",
+      "Jupyter Notebook",
+      "Matplotlib",
+      "scikit-learn",
+      "TensorFlow",
+      "AWS",
+    ],
+  },
+  {
     id: "learning",
     title: "Currently Learning",
     description: "In progress right now. Next.js/TypeScript below is proven by this very portfolio.",
@@ -69,12 +85,6 @@ export const skillTiers = [
       "Flutter",
     ],
   },
-  {
-    id: "building",
-    title: "Building Toward",
-    description: "The four pillars I'm targeting for internships — each gets a shipped project.",
-    skills: ["AI / ML", "Data Analytics", "Full-Stack Apps", "Mobile Apps"],
-  },
 ] as const;
 
 export const timeline = [
@@ -85,6 +95,22 @@ export const timeline = [
     description:
       "Undergraduate degree with focus on programming fundamentals (Python, Java, C++, OOP), problem solving, and modern software development.",
     tag: "Education",
+  },
+  {
+    period: "5th Semester · Finished",
+    title: "AI-Powered Scam Call Detection",
+    subtitle: "Semester Team Project · App / UI & Backend",
+    description:
+      "Finished team project that uses AI to detect scam calls. My contribution was the app/UI and backend layer — building the interface and integrating the AI detection model developed by teammates.",
+    tag: "Experience",
+  },
+  {
+    period: "Virtual Experience",
+    title: "Data Analytics Job Simulation",
+    subtitle: "Deloitte · Forage · Certificate of Completion",
+    description:
+      "Completed Deloitte's data analytics job simulation (certificate held) — practical, work-style tasks analysing business data and communicating findings.",
+    tag: "Certification",
   },
   {
     period: "Ongoing",
