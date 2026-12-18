@@ -73,6 +73,29 @@ export const projects: Project[] = [
     progress: 100,
   },
 
+  {
+    id: "grimoire",
+    title: "Grimoire — Cozy Fantasy PDF Reader",
+    category: "full-stack",
+    status: "live",
+    visible: true,
+    year: "2026",
+    description:
+      "A frontend-only PDF reader that turns any PDF into a large 3D book read by lamplight — curling Flip 3D, Slide and Scroll page-turn modes, reading-light presets, generative rain-and-piano ambience, and a personal library stored entirely in the browser (no server, no uploads).",
+    problem:
+      "Default PDF viewers are flat and joyless — and uploading personal documents to cloud readers feels wrong. Grimoire proves a rich, atmospheric reading experience can live entirely on-device.",
+    stack: ["Vite", "Vanilla JavaScript", "PDF.js", "Dexie / IndexedDB", "pdf-lib", "Web Audio API"],
+    highlights: [
+      "Three page-turn modes — Slide, a segmented curling Flip 3D, and continuous Scroll — with pre-rendered pages so there are no blank-page flashes mid-flip",
+      "Local accounts with salted/hashed passwords plus a guest mode with a signup gate; library, progress and bookmarks persist in IndexedDB",
+      "Rain, piano and paper-rustle audio synthesized live with the Web Audio API — zero audio files, works offline",
+      "Six reading-light presets plus a custom colour, and an original sample book generated at runtime with pdf-lib",
+    ],
+    githubUrl: "https://github.com/SujalPatel1919/Grimoire",
+    // demoUrl: add the Vercel live URL here once Grimoire is deployed.
+    progress: 100,
+  },
+
   // ---- Hidden until published on HIS GitHub. Flip visible:true + status:"live" to publish. ----
 
   {

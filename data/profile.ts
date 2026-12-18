@@ -28,7 +28,7 @@ export const profile = {
   tagline: "Dreaming's fine, just don't expect it to happen without putting in the work.",
   about: [
     "I'm a Computer Science student (B.Tech '28, Karnavati University) who enjoys building across the stack — from data and AI/ML, to full-stack web apps, to mobile apps with Flutter. I don't claim mastery in any single language yet; instead, I'm building strong fundamentals and proving them with real projects, one pillar at a time.",
-    "So far I've learned Python, Java, C++ and OOP at university, and used data/ML tools — Pandas, NumPy, SQL, Matplotlib, scikit-learn and TensorFlow — in coursework and projects, including a completed Deloitte Data Analytics job simulation and a finished 5th-semester AI scam-call detection team project (my part: app/UI and backend). Right now I'm learning full-stack development (this portfolio is built with Next.js + TypeScript) and Dart/Flutter for mobile. My goal is an internship where I can turn that learning into shipped, useful products.",
+    "So far I've learned Python, Java, C++ and OOP at university, and used data/ML tools — Pandas, NumPy, SQL, Matplotlib, scikit-learn and TensorFlow — in coursework and projects, including a completed Deloitte Data Analytics job simulation and a finished 5th-semester AI scam-call detection team project (my part: app/UI and backend). Right now I'm learning full-stack development — this portfolio is built with Next.js + TypeScript, and Grimoire, a frontend-only PDF reader built with Vite and vanilla JavaScript, is my latest shipped project — alongside Dart/Flutter for mobile. My goal is an internship where I can turn that learning into shipped, useful products.",
   ],
   // TODO: replace with a real photo later if you want — for now your GitHub avatar is used everywhere.
   avatarUrl:
@@ -74,13 +74,15 @@ export const skillTiers = [
   {
     id: "learning",
     title: "Currently Learning",
-    description: "In progress right now. Next.js/TypeScript below is proven by this very portfolio.",
+    description: "In progress right now. Next.js/TypeScript is proven by this very portfolio; Vite + vanilla JavaScript by Grimoire.",
     skills: [
       "Full-Stack Development",
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "JavaScript",
+      "Vite",
       "Dart",
       "Flutter",
     ],
@@ -117,7 +119,7 @@ export const timeline = [
     title: "Full-Stack Development",
     subtitle: "Learning · Next.js · React · TypeScript",
     description:
-      "Learning end-to-end web development by building and shipping real projects — starting with this portfolio site.",
+      "Learning end-to-end web development by building and shipping real projects — starting with this portfolio site, followed by Grimoire, a frontend-only PDF reader (Vite, PDF.js, IndexedDB).",
     tag: "Learning",
   },
   {
